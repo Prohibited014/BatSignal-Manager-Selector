@@ -1,0 +1,7 @@
+Bat-Signal Manager & Selector 1.1.0 — private release packaging source
+Build on Windows with .NET 10 SDK. From this folder in Command Prompt:
+ dotnet list package --vulnerable --include-transitive
+ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o publish
+ copy /Y publish\BatSignalManager.exe publish\BatSignalSetup.exe
+Stop on build errors or dependency vulnerabilities. The renamed EXE is the installer; its payload is embedded. Keep the filename BatSignalSetup.exe. Double-click to install/upgrade or uninstall. The installed copy is named BatSignalManager.exe and opens the manager normally. Keep the installer for uninstall. No SDK or scripts needed for end users. Scan the final EXE before distribution. Test from a separate folder containing only BatSignalSetup.exe.
+Existing game folder selection, dependency confirmation, backups, rollback and shortcuts are retained from the tested setup. Uninstall retains collection and settings. Close game and manager before setup. No automatic Steam detection or Windows Apps uninstall registration in this build. Default delay 6 seconds, Absolute Batman 20 seconds, individual overrides unchanged. No gameplay code changed. Original game-derived assets and third-party permission review remain outstanding. Private testing only until resolved.
